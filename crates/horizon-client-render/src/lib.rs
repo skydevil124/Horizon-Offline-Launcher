@@ -65,6 +65,7 @@ pub mod level_loading;
 pub mod light;
 pub mod lod;
 pub mod logging;
+pub mod low_end;
 pub mod menu_blur;
 pub mod mesher;
 pub mod minimap;

@@ -270,6 +270,21 @@ pub(super) fn start_game<'a>(
         Some(settings) => settings,
         None => Settings::load(&Game::options_path()),
     };
+    // Old hardware: the renderer has opened an adapter by now, so `low_end` knows whether this
+    // machine is one the default settings are too heavy for (integrated or software graphics),
+    // and whether the player ever set anything (`HORIZON_LOW_END` forces it, 0 turns it off).
+    if horizon_client::low_end::should_apply() {
+        log::info!(
+            "Horizon: starting with the low-end graphics profile (set {}=0 to keep your own settings)",
+            horizon_client::low_end::ENV
+        );
+        horizon_client::low_end::apply(&mut settings);
+        // Only a first run writes it: an explicit `HORIZON_LOW_END` stays that start's choice,
+        // so unsetting it brings the player's saved settings back.
+        if horizon_client::low_end::first_run() {
+            settings.save(&Game::options_path());
+        }
+    }
     if let Some(d) = options.distance_override {
         settings.render_distance = d;
     }

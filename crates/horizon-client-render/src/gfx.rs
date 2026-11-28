@@ -2276,6 +2276,9 @@ async fn open_backend(
     }
     describe_adapter(&adapter);
     let info = adapter.get_info();
+    // Low-end hardware: remembers the adapter this start runs on, so `start_game` can fit the
+    // graphics settings to it before the first world loads (`low_end`).
+    crate::low_end::note_adapter(&info);
     let limits = adapter.limits();
     if let Err(e) = check_layers(&adapter, layers) {
         return Err(NoDevice::Failed(format!("{name}: {e}")));
@@ -2367,7 +2370,9 @@ async fn open_backend(
 #[cfg(target_os = "windows")]
 const NO_GPU_DRIVER: &str = "No graphics driver with Vulkan, DirectX 12 or OpenGL found: Horizon needs \
      a GPU driver with one of them. Install the latest driver for your NVIDIA, AMD or Intel GPU and \
-     start the game again";
+     start the game again. A computer with no GPU driver at all (an old graphics chip, a virtual \
+     machine) can still run the game through Mesa's llvmpipe by putting its opengl32.dll beside \
+     horizon-client.exe (docs/low-end.md)";
 #[cfg(target_os = "macos")]
 const NO_GPU_DRIVER: &str = "No Metal graphics device found";
 #[cfg(not(any(target_os = "windows", target_os = "macos")))]

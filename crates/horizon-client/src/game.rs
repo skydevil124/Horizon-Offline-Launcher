@@ -21096,6 +21096,9 @@ pub fn run_with() -> Result<()> {
     mods::register_standalone_models();
     mods::register_layer_definitions();
     let mut early_settings = Settings::load(&Game::options_path());
+    // Before this start writes `options.txt` (the flag below creates it): whether the player has
+    // any settings yet, since the low-end graphics profile only replaces defaults (`low_end`).
+    horizon_client::low_end::note_first_run(!Game::options_path().exists());
     // Minecraft.<init>: read the last start's flag, then mark this one as not
     // finished until onGameLoadFinished. A dedicated server has no options.txt.
     if options.execution_role.is_client() {

@@ -1,5 +1,7 @@
 # Graphics: settings and performance
 
+Old or GPU-less machines: [low-end](low-end.md) covers the backends they can use (OpenGL 3.3 for DX10-era GPUs, llvmpipe with no driver) and the settings profile `HORIZON_LOW_END` starts them on.
+
 ## Settings
 
 Horizon's graphics settings are one screen, and **Options → Video Settings...** opens it, as Sodium's video screen replaces vanilla's: it holds every row of vanilla's Video Settings (with vanilla's names and values, kept in `options.txt` under vanilla's keys), Horizon's own graphics settings, the extras that change the picture (fullbright, dynamic lights, hiding block-break particles) and the shader packs. Each setting is in one place: FOV stays on the Options screen and View Bobbing in Accessibility, where vanilla has them; vanilla's Graphics API button is Advanced's Graphics API. The HDR shortcut key opens it at HDR. `horizon-ctl options video-vanilla` still shows vanilla's own Video Settings layout, which no menu opens.
